@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Dentelle - Boutique de Robes de Mariée à Bourgoin-Jallieu</title>
+    <meta name="description" content="Découvrez Miss Dentelle, votre boutique de robes de mariée à Bourgoin-Jallieu. Collection 2026/2027, accompagnement personnalisé et retouches sur mesure.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-ornament bg-ornament--1"></div>
+    <div class="bg-ornament bg-ornament--2"></div>
+    <div class="bg-ornament bg-ornament--3"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav__container">
+            <a href="#" class="nav__logo">
+                <span class="nav__logo-text">Miss Dentelle</span>
+            </a>
+            <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav__menu" id="navMenu">
+                <a href="#accueil" class="nav__link">Accueil</a>
+                <a href="#collections" class="nav__link">Collections</a>
+                <a href="#experience" class="nav__link">L'expérience</a>
+                <a href="#avis" class="nav__link">Témoignages</a>
+                <a href="#contact" class="nav__link nav__link--cta">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero__content">
+            <div class="hero__text">
+                <h1 class="hero__title">
+                    <span class="hero__title-line">Votre robe de mariée</span>
+                    <span class="hero__title-line hero__title-line--accent">à Bourgoin-Jallieu</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Découvrez notre collection de robes de mariée où l'élégance rencontre la simplicité. 
+                    Chaque future mariée trouve sa robe idéale, accompagnée avec attention et bienveillance.
+                </p>
+                <div class="hero__cta">
+                    <a href="#contact" class="btn btn--primary">Prendre rendez-vous</a>
+                    <a href="#collections" class="btn btn--secondary">Découvrir nos robes</a>
+                </div>
+            </div>
+            <div class="hero__image">
+                <div class="hero__image-wrapper" style="background-image: url('images/second.webp');">
+                    <div class="hero__image-frame" ></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Découvrir</span>
+            <svg width="20" height="20" viewBox="0 0 20 20">
+                <path d="M10 3v14m0 0l-7-7m7 7l7-7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__label">Nos Collections</span>
+                <h2 class="section-header__title">Des robes pour tous les styles</h2>
+                <p class="section-header__text">
+                    Chez Miss Dentelle, nous proposons une collection variée de robes de mariée 
+                    pour répondre à toutes vos envies.
+                </p>
+            </div>
+
+            <div class="collections__grid">
+                <article class="collection-card" style="background-image: url('images/princesse.webp');">
+                    <div class="collection-card__number">01</div>
+                    <h3 class="collection-card__title">Style Princesse</h3>
+                    <p class="collection-card__text">
+                        Des robes majestueuses pour réaliser votre rêve de conte de fées. 
+                        Volumes généreux et détails précieux.
+                    </p>
+                </article>
+
+                <article class="collection-card" style="background-image: url('images/first.webp');">
+                    <div class="collection-card__number">02</div>
+                    <h3 class="collection-card__title">Style Bohème</h3>
+                    <p class="collection-card__text">
+                        Élégance naturelle et légèreté pour une mariée romantique et libre. 
+                        Dentelles délicates et coupes fluides.
+                    </p>
+                </article>
+
+                <article class="collection-card" style="background-image: url('images/sirene.webp');">
+                    <div class="collection-card__number">03</div>
+                    <h3 class="collection-card__title">Style Sirène</h3>
+                    <p class="collection-card__text">
+                        Des modèles sophistiqués qui subliment vos courbes avec raffinement 
+                        et élégance moderne.
+                    </p>
+                </article>
+
+                <article class="collection-card" style="background-image: url('images/trapeze.webp');">
+                    <div class="collection-card__number">04</div>
+                    <h3 class="collection-card__title">Style Trapèze</h3>
+                    <p class="collection-card__text">
+                        Des robes intemporelles et flatteuses pour toutes les silhouettes. 
+                        Simplicité et élégance assurées.
+                    </p>
+                </article>
+            </div>
+
+            <div class="collections__highlight">
+                <div class="highlight-box">
+                    <div class="highlight-box__icon">✦</div>
+                    <p class="highlight-box__text">
+                        Toutes nos robes sont disponibles <strong>à moins de 1 000 €</strong>, 
+                        une promesse d'élégance accessible sans compromis sur la qualité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="experience__grid">
+                <div class="experience__content">
+                    <span class="section-header__label">L'expérience Miss Dentelle</span>
+                    <h2 class="section-header__title">Un moment unique, rien que pour vous</h2>
+                    
+                    <div class="experience__features">
+                        <div class="feature">
+                            <div class="feature__icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                    <path d="M12 16v-4M12 8h.01"/>
+                                </svg>
+                            </div>
+                            <div class="feature__content">
+                                <h3 class="feature__title">Rendez-vous sur mesure</h3>
+                                <p class="feature__text">
+                                    Nous vous recevons uniquement sur rendez-vous pour vous offrir 
+                                    une attention totale et un service personnalisé.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature__icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                                    <path d="M16 3h-2v4M10 3H8v4"/>
+                                </svg>
+                            </div>
+                            <div class="feature__content">
+                                <h3 class="feature__title">Toutes les tailles disponibles</h3>
+                                <p class="feature__text">
+                                    Nous célébrons la diversité. Nos robes sont disponibles dans toutes 
+                                    les tailles, sans supplément de prix.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature__icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div class="feature__content">
+                                <h3 class="feature__title">Service de retouches professionnel</h3>
+                                <p class="feature__text">
+                                    Trois couturières expertes réalisent toutes les retouches nécessaires 
+                                    pour un ajustement parfait.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature__icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="8" r="5"/>
+                                    <path d="M20 21a8 8 0 1 0-16 0"/>
+                                </svg>
+                            </div>
+                            <div class="feature__content">
+                                <h3 class="feature__title">Accessoires et accompagnement</h3>
+                                <p class="feature__text">
+                                    Voiles, bijoux, couronnes... Nous vous guidons pour parfaire 
+                                    votre tenue de A à Z.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience__visual">
+                    <div class="quote-card">
+                        <div class="quote-card__marks">"</div>
+                        <p class="quote-card__text">
+                            Nous savons que choisir sa robe de mariée est un moment unique. 
+                            C'est pourquoi nous vous accueillons dans l'ambiance chaleureuse 
+                            et conviviale de notre boutique.
+                        </p>
+                        <div class="quote-card__author">
+                            <span class="quote-card__name">Amélie, Elodie & Frederic</span>
+                            <span class="quote-card__role">L'équipe Miss Dentelle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline__header">
+                    <h3 class="timeline__title">Votre parcours avec nous</h3>
+                </div>
+                <div class="timeline__content">
+                    <div class="timeline__item">
+                        <div class="timeline__marker">1</div>
+                        <div class="timeline__text">
+                            <h4>Premier rendez-vous</h4>
+                            <p>Réservez votre essayage entre 8 et 9 mois avant le mariage</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item">
+                        <div class="timeline__marker">2</div>
+                        <div class="timeline__text">
+                            <h4>Choix de votre robe</h4>
+                            <p>Découvrez notre collection et trouvez LA robe qui vous correspond</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item">
+                        <div class="timeline__marker">3</div>
+                        <div class="timeline__text">
+                            <h4>Retouches personnalisées</h4>
+                            <p>Délai de confection de 4-5 mois et 3 mois de retouches</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item">
+                        <div class="timeline__marker">4</div>
+                        <div class="timeline__text">
+                            <h4>Essayage final</h4>
+                            <p>Rendez-vous 3 mois avant le jour J pour l'ajustement parfait</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="avis">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-header__label">Témoignages</span>
+                <h2 class="section-header__title">Elles nous font confiance</h2>
+            </div>
+
+            <div class="testimonials__awards">
+                <div class="award-badge">
+                    <div class="award-badge__icon">★★★★★</div>
+                    <div class="award-badge__text">
+                        <strong>4.9/5</strong>
+                        <span>98 avis</span>
+                    </div>
+                </div>
+                <div class="award-badge">
+                    <div class="award-badge__text">
+                        <strong>Wedding Awards</strong>
+                        <span>2024 & 2026</span>
+                    </div>
+                </div>
+                <div class="award-badge">
+                    <div class="award-badge__text">
+                        <strong>Recommandé</strong>
+                        <span>Mariages.net</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials__grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-card__rating">★★★★★</div>
+                    <p class="testimonial-card__text">
+                        "Une gentillesse et une adaptabilité exceptionnelle. La vendeuse est très 
+                        à l'écoute, agréable et d'excellents conseils. J'ai trouvé toutes les robes 
+                        parfaites chez Miss Dentelle."
+                    </p>
+                    <div class="testimonial-card__author">
+                        <strong>Chauvin M.</strong>
+                        <span>Mai 2026</span>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-card__rating">★★★★★</div>
+                    <p class="testimonial-card__text">
+                        "Un accompagnement bienveillant et chaleureux. Les propriétaires sont 
+                        adorables et de très bons conseils. Je recommande vivement cette boutique !"
+                    </p>
+                    <div class="testimonial-card__author">
+                        <strong>Sandra</strong>
+                        <span>Octobre 2025</span>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-card__rating">★★★★★</div>
+                    <p class="testimonial-card__text">
+                        "Accueil chaleureux, large choix de robes magnifiques et à des prix 
+                        très abordables. J'ai trouvé ma robe de rêve en taille 48 sans problème !"
+                    </p>
+                    <div class="testimonial-card__author">
+                        <strong>Marie L.</strong>
+                        <span>Janvier 2026</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact__grid">
+                <div class="contact__content">
+                    <span class="section-header__label">Contact</span>
+                    <h2 class="section-header__title">Prenez rendez-vous dès maintenant</h2>
+                    <p class="contact__intro">
+                        Envie de découvrir notre collection et de trouver la robe qui fera 
+                        de vous une mariée unique ? Prenez rendez-vous dès maintenant chez 
+                        Miss Dentelle à Bourgoin-Jallieu.
+                    </p>
+
+                    <div class="contact__info">
+                        <div class="contact__item">
+                            <div class="contact__item-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div class="contact__item-content">
+                                <span class="contact__item-label">Téléphone</span>
+                                <a href="tel:0766858085" class="contact__item-link">07 66 85 80 85</a>
+                            </div>
+                        </div>
+
+                        <div class="contact__item">
+                            <div class="contact__item-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div class="contact__item-content">
+                                <span class="contact__item-label">Email</span>
+                                <a href="mailto:missdentelle38@gmail.com" class="contact__item-link">missdentelle38@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact__item">
+                            <div class="contact__item-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="contact__item-content">
+                                <span class="contact__item-label">Adresse</span>
+                                <address class="contact__item-link">
+                                    8 Rue Robert Belmont<br>
+                                    38300 Bourgoin-Jallieu
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact__social">
+                        <span class="contact__social-label">Suivez-nous</span>
+                        <div class="contact__social-links">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact__cta">
+                    <div class="cta-card">
+                        <h3 class="cta-card__title">Prêtes à trouver votre robe ?</h3>
+                        <p class="cta-card__text">
+                            Nous vous recommandons de prendre rendez-vous entre 8 et 9 mois 
+                            à l'avance pour avoir le temps de trouver LA robe et effectuer 
+                            les retouches nécessaires.
+                        </p>
+                        <div class="cta-card__actions">
+                            <a href="tel:0766858085" class="btn btn--primary btn--large">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                Appeler maintenant
+                            </a>
+                            <a href="mailto:missdentelle38@gmail.com" class="btn btn--secondary btn--large">Envoyer un email</a>
+                        </div>
+                        <div class="cta-card__note">
+                            <p><strong>Horaires d'ouverture :</strong></p>
+                            <p>Du mardi au samedi, uniquement sur rendez-vous</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <h3 class="footer__logo">Miss Dentelle</h3>
+                    <p class="footer__tagline">Là où l'élégance rencontre la simplicité</p>
+                </div>
+
+                <div class="footer__links">
+                    <h4 class="footer__title">Navigation</h4>
+                    <ul class="footer__list">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#experience">L'expérience</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__links">
+                    <h4 class="footer__title">Contact</h4>
+                    <ul class="footer__list">
+                        <li>8 Rue Robert Belmont</li>
+                        <li>38300 Bourgoin-Jallieu</li>
+                        <li><a href="tel:0766858085">07 66 85 80 85</a></li>
+                        <li><a href="mailto:missdentelle38@gmail.com">missdentelle38@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2019 - 2027 Miss Dentelle. Tous droits réservés.</p>
+                <div class="footer__legal">
+                    <a href="#mentions-legales">Mentions légales</a>
+                    <span>•</span>
+                    <a href="#confidentialite">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

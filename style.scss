@@ -1,0 +1,1253 @@
+// ===========================================
+// Variables & Configuration
+// ===========================================
+
+// Colors - Romantic Editorial Palette
+$color-primary: #d4a29f;
+$color-primary-dark: #b88581;
+$color-primary-light: #f5e8e7;
+$color-accent: #8b6f69;
+$color-text: #2d2520;
+$color-text-light: #6b5d5a;
+$color-background: #fdfbfa;
+$color-white: #ffffff;
+$color-border: rgba(139, 111, 105, 0.15);
+
+// Typography
+$font-display: 'Cormorant Garamond', serif;
+$font-body: 'Montserrat', sans-serif;
+
+// Spacing
+$spacing-unit: 1rem;
+$container-width: 1280px;
+$container-padding: 2rem;
+
+// Transitions
+$transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// Breakpoints
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+
+// ===========================================
+// Reset & Base Styles
+// ===========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: $font-body;
+  color: $color-text;
+  background-color: $color-background;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ===========================================
+// Background Ornaments
+// ===========================================
+
+.bg-ornament {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  
+  &--1 {
+    top: 10%;
+    right: 5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, $color-primary 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+  }
+  
+  &--2 {
+    bottom: 15%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, $color-accent 0%, transparent 70%);
+    animation: float 25s ease-in-out infinite reverse;
+  }
+  
+  &--3 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, $color-primary-light 0%, transparent 70%);
+    animation: float 30s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+// ===========================================
+// Typography
+// ===========================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 400;
+  line-height: 1.2;
+  color: $color-text;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p {
+  font-family: $font-body;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: $color-text-light;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: $transition-smooth;
+}
+
+strong {
+  font-weight: 500;
+  color: $color-text;
+}
+
+// ===========================================
+// Utility Classes
+// ===========================================
+
+.container {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+  position: relative;
+  z-index: 1;
+}
+
+// Section Header
+.section-header {
+  margin-bottom: 4rem;
+  
+  &--center {
+    text-align: center;
+  }
+  
+  &__label {
+    display: inline-block;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $color-primary;
+    margin-bottom: 1rem;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 40px;
+      height: 1px;
+      background: $color-primary;
+    }
+  }
+  
+  &__title {
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  
+  &__text {
+    max-width: 650px;
+    font-size: 1.125rem;
+    
+    .section-header--center & {
+      margin: 0 auto;
+    }
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: $transition-smooth;
+  white-space: nowrap;
+  
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+    border-color: $color-primary;
+    
+    &:hover {
+      background-color: $color-primary-dark;
+      border-color: $color-primary-dark;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba($color-primary, 0.3);
+    }
+  }
+  
+  &--secondary {
+    background-color: transparent;
+    color: $color-text;
+    border-color: $color-border;
+    
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+      transform: translateY(-2px);
+    }
+  }
+  
+  &--large {
+    padding: 1.25rem 2.5rem;
+    font-size: 1rem;
+  }
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// ===========================================
+// Navigation
+// ===========================================
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 0;
+  background-color: rgba($color-background, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-border;
+  z-index: 1000;
+  transition: $transition-smooth;
+  
+  &.scrolled {
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+  
+  &__container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  &__logo {
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 300;
+    font-style: italic;
+    color: $color-text;
+    position: relative;
+    z-index: 1001;
+    
+    &-text {
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, $color-primary 0%, transparent 100%);
+      }
+    }
+  }
+  
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    
+    span {
+      width: 25px;
+      height: 2px;
+      background-color: $color-text;
+      transition: $transition-smooth;
+    }
+    
+    @media (max-width: $breakpoint-mobile) {
+      display: flex;
+    }
+  }
+  
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    
+    @media (max-width: $breakpoint-mobile) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 400px;
+      height: 100vh;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2rem;
+      padding: 4rem 2rem;
+      background-color: $color-white;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+      transition: right 0.4s ease;
+      
+      &.active {
+        right: 0;
+      }
+    }
+  }
+  
+  &__link {
+    font-family: $font-body;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: $color-text;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: $color-primary;
+      transition: width 0.3s ease;
+    }
+    
+    &:hover::before {
+      width: 100%;
+    }
+    
+    &--cta {
+      padding: 0.75rem 1.5rem;
+      background-color: $color-primary-light;
+      color: $color-primary-dark;
+      border-radius: 0;
+      
+      &::before {
+        display: none;
+      }
+      
+      &:hover {
+        background-color: $color-primary;
+        color: $color-white;
+      }
+    }
+    
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 1.25rem;
+      
+      &--cta {
+        margin-top: 1rem;
+      }
+    }
+  }
+}
+
+// ===========================================
+// Hero Section
+// ===========================================
+
+.hero {
+  padding: 10rem 0 6rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 8rem 0 4rem;
+    min-height: auto;
+  }
+  
+  &__content {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    
+    @media (max-width: $breakpoint-tablet) {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  
+  &__text {
+    animation: fadeInUp 1s ease-out;
+  }
+  
+  &__title {
+    margin-bottom: 2rem;
+    
+    &-line {
+      display: block;
+      
+      &--accent {
+        font-style: italic;
+        color: $color-primary;
+        margin-left: 2rem;
+        
+        @media (max-width: $breakpoint-mobile) {
+          margin-left: 1rem;
+        }
+      }
+    }
+  }
+  
+  &__subtitle {
+    max-width: 550px;
+    margin-bottom: 3rem;
+    font-size: 1.125rem;
+  }
+  
+  &__cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  &__image {
+    position: relative;
+    animation: fadeIn 1.2s ease-out 0.3s both;
+    
+    &-wrapper {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, $color-primary-light 0%, $color-primary 100%);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, $color-primary, $color-accent);
+        z-index: -1;
+      }
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        border: 2px solid rgba($color-white, 0.5);
+        pointer-events: none;
+      }
+    }
+    
+    &-frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      height: 80%;
+      border: 2px solid rgba($color-white, 0.3);
+      animation: rotate 30s linear infinite;
+    }
+  }
+  
+  &__scroll {
+    bottom: 3rem;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: $color-text-light;
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+    
+    svg {
+      color: $color-primary;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 10px); }
+}
+
+// ===========================================
+// Collections Section
+// ===========================================
+.collections {
+  background-color: $color-white;
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 5rem 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  &__highlight {
+    text-align: center;
+  }
+}
+
+.collection-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 2rem;
+  background-color: $color-background;
+  border: 1px solid $color-border;
+  background-size: cover;
+  background-position: center;
+  transition: $transition-smooth;
+
+  /* barre gradient du haut */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, $color-primary 0%, $color-accent 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 3;
+  }
+
+  /* overlay de lisibilité */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.65); // voile clair élégant
+    z-index: 1;
+    transition: background 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    border-color: $color-primary;
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    &::after {
+      background: rgba(255, 255, 255, 0.212);
+    }
+
+    .collection-card__number {
+      color: $color-text;
+    }
+  }
+
+  &__number,
+  &__title,
+  &__text {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__number {
+    font-family: $font-display;
+    font-size: 3rem;
+    font-weight: 300;
+    color: $color-primary-dark;
+    margin-bottom: 1rem;
+    transition: $transition-smooth;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: $color-text;
+  }
+
+  &__text {
+    font-size: 0.9375rem;
+    color: $color-text;
+  }
+}
+
+.highlight-box {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 3rem;
+  background: linear-gradient(
+    135deg,
+    $color-primary-light 0%,
+    rgba($color-primary, 0.1) 100%
+  );
+  border-left: 3px solid $color-primary;
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 2rem 1.5rem;
+  }
+
+  &__icon {
+    font-size: 2rem;
+    color: $color-primary;
+    margin-bottom: 1rem;
+  }
+
+  &__text {
+    font-size: 1.125rem;
+    color: $color-text;
+    line-height: 1.8;
+  }
+}
+
+
+// ===========================================
+// Experience Section
+// ===========================================
+
+.experience {
+  padding: 8rem 0;
+  background-color: $color-background;
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 5rem 0;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-bottom: 6rem;
+    
+    @media (max-width: $breakpoint-tablet) {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+  }
+  
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+}
+
+.feature {
+  display: flex;
+  gap: 1.5rem;
+  
+  &__icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-primary-light;
+    color: $color-primary;
+    border-radius: 50%;
+    transition: $transition-smooth;
+  }
+  
+  &:hover &__icon {
+    background-color: $color-primary;
+    color: $color-white;
+    transform: scale(1.1);
+  }
+  
+  &__content {
+    flex: 1;
+  }
+  
+  &__title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: $color-text;
+  }
+  
+  &__text {
+    font-size: 0.9375rem;
+  }
+}
+
+.quote-card {
+  padding: 3rem;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 2rem;
+  }
+  
+  &__marks {
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-family: $font-display;
+    font-size: 6rem;
+    color: $color-primary-light;
+    line-height: 1;
+  }
+  
+  &__text {
+    position: relative;
+    z-index: 1;
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    color: $color-text;
+  }
+  
+  &__author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $color-border;
+  }
+  
+  &__name {
+    font-weight: 500;
+    color: $color-text;
+  }
+  
+  &__role {
+    font-size: 0.875rem;
+    color: $color-text-light;
+  }
+}
+
+// Timeline
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  
+  &__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  &__title {
+    font-size: 2rem;
+    color: $color-text;
+  }
+  
+  &__content {
+    position: relative;
+    padding-left: 4rem;
+    
+    @media (max-width: $breakpoint-mobile) {
+      padding-left: 3rem;
+    }
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+    }
+  }
+  
+  &__item {
+    position: relative;
+    padding-bottom: 3rem;
+    
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+  
+  &__marker {
+    position: absolute;
+    left: -3.5rem;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-white;
+    border: 2px solid $color-primary;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: $color-primary;
+    
+    @media (max-width: $breakpoint-mobile) {
+      left: -2.75rem;
+    }
+  }
+  
+  &__text {
+    h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: $color-text;
+    }
+    
+    p {
+      font-size: 0.9375rem;
+    }
+  }
+}
+
+// ===========================================
+// Testimonials Section
+// ===========================================
+
+.testimonials {
+  background-color: $color-white;
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 5rem 0;
+  }
+  
+  &__awards {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    flex-wrap: wrap;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+}
+
+.award-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: $color-primary-light;
+  border: 1px solid $color-border;
+  transition: $transition-smooth;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba($color-primary, 0.15);
+  }
+  
+  &__icon {
+    font-size: 1.5rem;
+  }
+  
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    
+    strong {
+      font-size: 1rem;
+      font-weight: 500;
+      color: $color-text;
+    }
+    
+    span {
+      font-size: 0.875rem;
+      color: $color-text-light;
+    }
+  }
+}
+
+.testimonial-card {
+  padding: 2.5rem;
+  background-color: $color-background;
+  border: 1px solid $color-border;
+  transition: $transition-smooth;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    border-color: $color-primary;
+  }
+  
+  &__rating {
+    color: $color-primary;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__text {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: $color-text;
+  }
+  
+  &__author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $color-border;
+    
+    strong {
+      color: $color-text;
+    }
+    
+    span {
+      font-size: 0.875rem;
+      color: $color-text-light;
+    }
+  }
+}
+
+// ===========================================
+// Contact Section
+// ===========================================
+
+.contact {
+  padding: 8rem 0;
+  background: linear-gradient(135deg, $color-background 0%, $color-white 100%);
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 5rem 0;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    
+    @media (max-width: $breakpoint-tablet) {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+  }
+  
+  &__intro {
+    margin: 2rem 0 3rem;
+    font-size: 1.125rem;
+  }
+  
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  &__item {
+    display: flex;
+    gap: 1.5rem;
+    
+    &-icon {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $color-primary-light;
+      color: $color-primary;
+      border-radius: 50%;
+    }
+    
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    &-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: $color-text-light;
+    }
+    
+    &-link {
+      font-size: 1.125rem;
+      color: $color-text;
+      font-style: normal;
+      
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+  
+  &__social {
+    padding-top: 2rem;
+    border-top: 1px solid $color-border;
+    
+    &-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: $color-text-light;
+      margin-bottom: 1rem;
+    }
+    
+    &-links {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+}
+
+.social-link {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-primary-light;
+  color: $color-primary;
+  border-radius: 50%;
+  transition: $transition-smooth;
+  
+  &:hover {
+    background-color: $color-primary;
+    color: $color-white;
+    transform: translateY(-3px);
+  }
+}
+
+.cta-card {
+  padding: 3rem;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  
+  @media (max-width: $breakpoint-mobile) {
+    padding: 2rem;
+  }
+  
+  &__title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: $color-text;
+  }
+  
+  &__text {
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+  
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  &__note {
+    padding-top: 2rem;
+    border-top: 1px solid $color-border;
+    
+    p {
+      font-size: 0.9375rem;
+      
+      &:first-child {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+// ===========================================
+// Footer
+// ===========================================
+
+.footer {
+  padding: 5rem 0 2rem;
+  background-color: $color-text;
+  color: rgba($color-white, 0.8);
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba($color-white, 0.1);
+    
+    @media (max-width: $breakpoint-tablet) {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  
+  &__logo {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: $color-white;
+    margin-bottom: 1rem;
+  }
+  
+  &__tagline {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba($color-white, 0.6);
+  }
+  
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: $color-white;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    li {
+      font-size: 0.9375rem;
+    }
+    
+    a {
+      color: rgba($color-white, 0.7);
+      
+      &:hover {
+        color: $color-primary-light;
+      }
+    }
+  }
+  
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    font-size: 0.875rem;
+    color: rgba($color-white, 0.5);
+    
+    @media (max-width: $breakpoint-mobile) {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  }
+  
+  &__legal {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    
+    a {
+      color: rgba($color-white, 0.5);
+      
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+}
+
